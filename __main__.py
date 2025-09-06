@@ -18,7 +18,6 @@ def is_valid_weight(value: float | int) -> bool:
     """
     return isinstance(value, (float, int)) and float(value) > 0
 
-
 def is_valid_rarity(value: str) -> bool:
     """
     Валидатор для редкости артефакта
@@ -83,6 +82,26 @@ class ArtifactItem:
                 f"Редкость: {self.rarity}\n")
     def is_legendary(self):
         return self.rarity == "legendary"
+
+
+# =====[Рюкзачок]=====
+class Storage:
+    def __init__(self, max_weight: int | float):
+        self._max_weight = max_weight
+        self._items: list[ArtifactItem] = []
+    def add_item(self, item: ArtifactItem):
+        if self.get_total_weight() + item.weight <= self._max_weight:
+            self._items.append(item)
+        else:
+            raise ValueError("Превышен максимальный вес рюкзачка")
+    def remove_item(self, index: int):
+        del self._items[index]
+    def get_total_weight(self):
+        return sum([item.weight for item in self._items])
+    @property
+    def items(self):
+        return self._items.copy()
+
 
 
 if __name__ == "__main__":
