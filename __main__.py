@@ -96,6 +96,27 @@ class ArtifactItem:
 
 # =====[Рюкзачок]=====
 class Storage:
+    """
+    Класс для сундуков
+    Attributes:
+        _max_weight (str): максимальный размер хранилища
+        _items (arr): список объектов внутри
+    Methods:
+        __init__: инициализация объекта
+        __str__: строчный вывод
+        add_item: добавление объекта в хранилище
+        remove_item: удаление объекта по индексу из хранилища
+        get_total_weight: расчет сколько занято место в хранилище
+        items: список объектов в хранилище
+        get_items_by_rarity: список объектов по редкости
+        _sort_storage: сортировка списка по ключу
+        get_heaviest: список тяжелых Н вещей
+        find_by_name: поиск объекта по имени
+        remove_by_name: удаление объекта по имени
+        __len__: количество объектов в списке
+        __iter__: итератор списка
+        __contains__: проверка на наличие объекта в списке по имени и по объекту
+    """
     def __init__(self, max_weight: int | float):
         self._max_weight = max_weight
         self._items: list[ArtifactItem] = []
