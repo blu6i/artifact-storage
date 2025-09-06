@@ -1,0 +1,13 @@
+# created by virtualenv automatically
+*.log
+*.excel
+*.tmp
+
+.env
+
+trash/
+logs/
+
+.venv/
+.idea/
+__pycache__/
